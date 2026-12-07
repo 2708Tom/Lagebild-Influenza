@@ -27,6 +27,12 @@ jobs:
           python-version: "3.12"
       - run: pip install -r Technik/requirements.txt
       - run: python Technik/04_Skripte/lagebild_aktualisieren.py
+      - name: Datenstand und Datum ins README schreiben
+        run: |
+          stand=$(grep -oE '"stand":"[0-9-]+"' Technik/08_Lagebild/Lagebild.html | head -1 | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          stand=$(date -d "$stand" +%d.%m.%Y)
+          heute=$(TZ=Europe/Berlin date +%d.%m.%Y)
+          sed -i -E "s/(Meldewoche%20ab%20)[0-9.]+/\1$stand/; s/(zuletzt%20)[0-9.]+/\1$heute/" README.md
       - name: Neuen Stand speichern
         run: |
           git config user.name "github-actions[bot]"
