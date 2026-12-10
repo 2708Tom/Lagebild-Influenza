@@ -7,7 +7,7 @@ Jede Woche für alle 400 Kreise und 16 Länder: Last, Erwartung und Lagestufe, d
 
 [![Wöchentliche Aktualisierung](https://img.shields.io/github/actions/workflow/status/2708Tom/Lagebild-Influenza/lagebild.yml?branch=main&label=w%C3%B6chentliche%20Aktualisierung&style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/actions/workflows/lagebild.yml)
 [![Datenstand](https://img.shields.io/badge/Datenstand-Meldewoche%20ab%2030.11.2026-1f6feb?style=flat-square)](https://2708tom.github.io/Lagebild-Influenza/)
-[![Aktualisierung](https://img.shields.io/badge/Aktualisierung-Mo%20%2B%20Do%2C%20zuletzt%2007.12.2026-1f6feb?style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/actions/workflows/lagebild.yml)
+[![Aktualisierung](https://img.shields.io/badge/Aktualisierung-Mo%20%2B%20Do%2C%20zuletzt%2010.12.2026-1f6feb?style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/actions/workflows/lagebild.yml)
 [![Version](https://img.shields.io/github/v/release/2708Tom/Lagebild-Influenza?label=Version&color=555&style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/releases)
 [![Daten](https://img.shields.io/badge/Daten-RKI%20SurvStat%20und%20AMELAG-1f6feb?style=flat-square)](#daten-und-technik)
 [![Lizenz](https://img.shields.io/badge/Lizenz-CC%20BY%204.0-2ea44f?style=flat-square)](#lizenz)
