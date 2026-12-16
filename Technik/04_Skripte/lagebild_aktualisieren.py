@@ -91,7 +91,8 @@ def survstat_schreiben(tabelle, datei):
 
 def survstat_abrufen():
     heute = dt.date.today()
-    jahre = sorted({heute.isocalendar()[0], (heute - dt.timedelta(weeks=8)).isocalendar()[0], heute.isocalendar()[0] - 1})
+    # ab 2026 jedes Jahr neu laden: die Daten im Repository bleiben auf dem Stand von Dezember 2026
+    jahre = sorted(set(range(2026, heute.isocalendar()[0] + 1)) | {heute.isocalendar()[0] - 1})
     for erreger in KRANKHEIT:
         for jahr in jahre:
             datei = DATEN / "SurvStat" / f"{erreger}_{jahr}.csv"

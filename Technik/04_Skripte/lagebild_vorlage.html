@@ -169,7 +169,7 @@
       <div class="legende">
         <b style="font-weight:600;color:var(--text)">Lagestufe:</b>
         <span style="--f:var(--normal)">unauffällig</span><span style="--f:var(--erhoeht)">erhöht</span><span style="--f:var(--orange)">auffällig</span>
-        <span style="--f:var(--deutlich)">stark auffällig</span><span style="--f:var(--keine)">keine Daten</span><span id="legfremd" style="--f:color-mix(in srgb, var(--normal) 18%, var(--flaeche))">anderes Land</span>
+        <span style="--f:var(--deutlich)">stark auffällig</span><span style="--f:var(--keine)">keine Daten</span><span id="legfremd" style="--f:color-mix(in srgb, var(--normal) 18%, var(--flaeche))">anderes Bundesland</span>
         <b style="font-weight:400">↗ ↘ deutlicher Anstieg oder Rückgang in 3 Wochen</b>
       </div>
     </div>
@@ -190,7 +190,7 @@
     <div class="usp-grid">
       <ol class="usp-liste">
         <li><b>Zwei Fragen statt einer Zahl:</b> Wie viel ist da (Last)? Ist das ungewöhnlich (Erwartung)? Beides zusammen ergibt die Lagestufe.</li>
-        <li><b>Kreis und Land</b> nach derselben Methode.</li>
+        <li><b>Kreis und Bundesland</b> nach derselben Methode.</li>
         <li><b>Last nach europäischem Standard</b> (MEM).</li>
         <li><b>Erwartung je Kreis und Jahreszeit.</b></li>
         <li><b>Rot bleibt die Ausnahme.</b></li>
@@ -213,11 +213,11 @@
     <li>Last hoch: auffällig; deutlich über der Erwartung: stark auffällig.</li>
   </ul>
   <p><b>Last:</b> gemeldete Fälle je 100.000 Einwohner und Woche, gemittelt über die letzten drei Wochen. Die Grenzen für „mittel“ und „hoch“ stammen aus der Moving Epidemic Method (MEM), dem Standard der europäischen Grippe-Überwachung (Vega et al. 2013 und 2015). Sie werden aus den höchsten Wochenwerten früherer Saisons berechnet: mittel = MEM „medium“, hoch = MEM „high“.</p>
-  <p>Genutzt werden die Saisons ab 2023, weil seit der Pandemie deutlich mehr getestet wird. Die Grenzen gelten im Sommer wie im Winter.</p>
+  <p>Genutzt werden die Saisons ab 2022/23, weil seit der Pandemie deutlich mehr getestet wird. Die Grenzen gelten im Sommer wie im Winter.</p>
   <p><b>Erwartung:</b> Ein Modell (XGBoost) schätzt, wie viele Fälle in einem Kreis gerade normal wären. Es kennt dafür Stand und Trend des Kreises, die Jahreszeit und die Lage im übrigen Bundesgebiet in derselben Woche. Verglichen wird gemeldet / erwartet über die letzten drei Wochen.</p>
-  <p>„Leicht darüber“ heißt: so hoch wie im selben Kalendermonat nur in 10 % der Fälle, „deutlich darüber“: nur in 2 % (Saisons ab 2023). Diese 2 % sind eine Setzung: Auch ohne besonderes Ereignis liegen so viele Kreis-Wochen darüber. „Deutlich“ heißt also ungewöhnlich, nicht Ausbruch.</p>
-  <p><b>Abwasser:</b> Influenza A und B im Abwasser (AMELAG, seit der Saison 2024) ist eine zweite Quelle, die nicht davon abhängt, wie viel getestet wird. Ist es erhöht, gilt ein Kreis schon ab den obersten 5 % statt 2 % als deutlich darüber.</p>
-  <p><b>Länder:</b> Jedes Land wird nach derselben Methode bewertet, mit den Fällen aller seiner Kreise. Verglichen wird mit dem übrigen Bundesgebiet; beim Abwasser zählt das Mittel der Kreise mit Messstelle.</p>
+  <p>„Leicht über der Erwartung“ heißt: so hoch wie im selben Kalendermonat nur in 10 % der Fälle, „deutlich über der Erwartung“: nur in 2 % (Saisons ab 2022/23). Diese 2 % sind eine Setzung: Auch ohne besonderes Ereignis liegen so viele Kreis-Wochen darüber. „Deutlich“ heißt also ungewöhnlich, nicht Ausbruch.</p>
+  <p><b>Abwasser:</b> Influenza A und B im Abwasser (AMELAG, seit der Saison 2023/24) ist eine zweite Quelle, die nicht davon abhängt, wie viel getestet wird. Ist es erhöht, gilt ein Kreis schon ab den obersten 5 % statt 2 % als deutlich über der Erwartung.</p>
+  <p><b>Bundesländer:</b> Jedes Bundesland wird nach derselben Methode bewertet, mit den Fällen aller seiner Kreise. Verglichen wird mit dem übrigen Bundesgebiet; beim Abwasser zählt das Mittel der Kreise mit Messstelle.</p>
   <p><b>Prognose:</b> Das Modell sagt den Verlauf 1 bis 7 Wochen voraus und kennt dafür nur, was am Stichtag bekannt ist. Kurzfristig wird es mit dem letzten Stand gemischt („bleibt wie zuletzt“), weil dieser nach einer Woche oft genauer ist. In der grauen Fläche lag der gemeldete Wert im Test an früheren Saisons in 8 von 10 Fällen.</p>
   <p><b>Pfeil (↗ ↘):</b> Die Prognose für drei Wochen liegt deutlich über oder unter dem Stand, und die letzte Meldewoche zeigt schon in diese Richtung.</p>
   <p><b>Ungewohnte Lage:</b> Liegt der Stand höher als in 99 % der Wochen früherer Saisons in derselben Jahreszeit, kennt das Modell so eine Lage nicht. Im Test war die Prognose dort viermal so ungenau. Statt einer Prognose zeigt die Website dann, wie es in ähnlichen Lagen früherer Saisons weiterging.</p>
@@ -404,7 +404,7 @@ function usp() {
          `<line x1="${li + 300}" x2="${li + 322}" y1="23" y2="23" stroke="${C.text}" stroke-dasharray="4 4"/><text x="${li + 326}" y="27">2 % im Jahresmittel</text></g>`;
   $("uspgrafik").innerHTML = svg;
   const f = U.fest.filter(v => v != null), l = U.lagebild.filter(v => v != null);
-  $("usptext").textContent = `Warum der Vergleich? Bekannte Ampeln, etwa aus der Corona-Zeit, arbeiten mit festen Grenzwerten. Eingestellt auf gleich viele Alarme übers Jahr, schlägt die feste Ampel je nach Monat bei ${zahl(Math.min(...f))} bis ${zahl(Math.max(...f))} % der Kreise an und zeigt damit vor allem die Jahreszeit. Der Vergleich mit der Erwartung liegt in jedem Monat bei ${zahl(Math.min(...l))} bis ${zahl(Math.max(...l))} % und zeigt, was ungewöhnlich ist (Saisons ab 2023).`;
+  $("usptext").textContent = `Warum der Vergleich? Bekannte Ampeln, etwa aus der Corona-Zeit, arbeiten mit festen Grenzwerten. Eingestellt auf gleich viele Alarme übers Jahr, schlägt die feste Ampel je nach Monat bei ${zahl(Math.min(...f))} bis ${zahl(Math.max(...f))} % der Kreise an und zeigt damit vor allem die Jahreszeit. Der Vergleich mit der Erwartung liegt in jedem Monat bei ${zahl(Math.min(...l))} bis ${zahl(Math.max(...l))} % und zeigt, was ungewöhnlich ist (Saisons ab 2022/23).`;
 }
 
 function karte() {
@@ -458,15 +458,15 @@ function detail() {
   let zusatz = "";
   if (d === "k") {                                             // Kreis: Land mit seiner eigenen Lagestufe
     const lg = ein.land, lo = D.land.lage[zustand.e].o[lg][w];
-    zusatz = `<dt>Land</dt><dd><span class="link" data-l="${lg}">${D.land.einheiten[lg].name}</span> ${badge(lo)}</dd>`;
+    zusatz = `<dt>Bundesland</dt><dd><span class="link" data-l="${lg}">${D.land.einheiten[lg].name}</span> ${badge(lo)}</dd>`;
   } else {                                                      // Land: Lagestufen seiner Kreise
     const o_k = D.kreise.map((kr, i) => kr.land === k ? D.lage[zustand.e].o[i][w] : undefined).filter(x => x !== undefined);
-    zusatz = `<dt>Kreise im Land</dt><dd>${[3, 2, 1, 0].map(x => [x, o_k.filter(y => y === x).length]).filter(([, n]) => n).map(([x, n]) => `${n} ${EINORDNUNG[x]}`).join(", ") || "keine"}</dd>`;
+    zusatz = `<dt>Kreise im Bundesland</dt><dd>${[3, 2, 1, 0].map(x => [x, o_k.filter(y => y === x).length]).filter(([, n]) => n).map(([x, n]) => `${n} ${EINORDNUNG[x]}`).join(", ") || "keine"}</dd>`;
   }
-  const erwartung = d === "l" ? "was für dieses Land in dieser Jahreszeit bei der Lage im übrigen Bundesgebiet normal wäre"
+  const erwartung = d === "l" ? "was für dieses Bundesland in dieser Jahreszeit bei der Lage im übrigen Bundesgebiet normal wäre"
                               : "was für diesen Kreis in dieser Jahreszeit bei der bundesweiten Lage normal wäre";
   const h = L.h[k][w] || 0, ug = h & 8;
-  $("detail").innerHTML = `<h2>${d === "l" ? "Land " : ""}${ein.name} ${badge(o)} ${ri ? `<span title="Prognose für 3 Wochen">${PFEIL[ri]}</span>` : ""}</h2>
+  $("detail").innerHTML = `<h2>${d === "l" ? "Bundesland " : ""}${ein.name} ${badge(o)} ${ri ? `<span title="Prognose für 3 Wochen">${PFEIL[ri]}</span>` : ""}</h2>
     ${ug ? `<div class="warnung"><span class="zeichen">⚠</span><div><b>Ungewohnte Lage: keine verlässliche Prognose</b><br>Ungewöhnlich hoch für diese Jahreszeit.</div></div>` : ""}
     <dl><dt>Last</dt><dd>${l == null ? "keine Daten" : `<b>${LAST[l]}</b>: ${zahl(L.g[k][w])} je 100.000 <span class="hinweis" title="Grenzen nach MEM: mittel ab ${zahl(G.mittel)}, hoch ab ${zahl(G.hoch)}">ⓘ</span>`}</dd>
     <dt>Erwartung</dt><dd>${s == null ? "keine Daten" : `<b>${stufeText(s)}</b>, ${faktor(L.f[k][w])} (erwartet ${zahl(L.e[k][w])})`}</dd>
@@ -484,7 +484,7 @@ function detail() {
     <svg id="abweichung" viewBox="0 0 640 215"></svg>
     <details class="mehr"><summary>Erklärung und weitere Informationen</summary>
       <p><b>Farbe:</b> Lagestufe aus Last und Erwartung.</p>
-      <p><b>Last:</b> gemeldete Fälle je 100.000 und Woche, Mittel der letzten drei Wochen. Mittel ab ${zahl(G.mittel)}, hoch ab ${zahl(G.hoch)} (Moving Epidemic Method, Saisons ab 2023).</p>
+      <p><b>Last:</b> gemeldete Fälle je 100.000 und Woche, Mittel der letzten drei Wochen. Mittel ab ${zahl(G.mittel)}, hoch ab ${zahl(G.hoch)} (Moving Epidemic Method, Saisons ab 2022/23).</p>
       <p><b>Erwartung:</b> ${erwartung} (XGBoost). Leicht darüber ab dem 90-%-Wert des Kalendermonats, deutlich ab dem 98-%-Wert; mit erhöhtem Abwasser ab dem 95-%-Wert (gepunktete Linie). „Leicht“ ändert die Lagestufe nicht, es zeigt nur früh, wohin es geht.</p>
       <p><b>Prognose:</b> XGBoost mit dem Wissen vom Stichtag, je Woche gemischt mit „bleibt wie zuletzt“. Typischer Fehler ${zahl(Math.expm1(Q.mae[0]) * 100, 0)} % nach 1 Woche, ${zahl(Math.expm1(Q.mae[6]) * 100, 0)} % nach 7 Wochen. Graue Fläche: In 8 von 10 Fällen lag der Wert im Test darin.</p>
       <p><b>Ungewohnte Lage:</b> Der Stand ist höher als in 99 % der Wochen früherer Saisons in derselben Jahreszeit. Das Modell kennt so etwas nicht; im Test war die Prognose dort viermal so ungenau. Deshalb keine Prognose, sondern der Bereich, in dem der Wert in ähnlichen Lagen früherer Saisons (ähnlich hoher Stand) nach 1 bis 7 Wochen lag.</p>
@@ -504,7 +504,7 @@ function csvText() {                          // Kreistabelle wie angezeigt; Sem
   const { e, w } = zustand, L = D.lage[e], QK = quelle("k");
   const zahlCsv = (v, n) => v == null ? "" : v.toLocaleString("de-DE", { minimumFractionDigits: n, maximumFractionDigits: n, useGrouping: false });
   const feld = v => /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-  const kopf = ["Stichtag", "Kreis", "Land", "Lagestufe", "Last", "Gemeldet je 100.000", "Erwartet je 100.000", "gemeldet / erwartet",
+  const kopf = ["Stichtag", "Kreis", "Bundesland", "Lagestufe", "Last", "Gemeldet je 100.000", "Erwartet je 100.000", "gemeldet / erwartet",
                 "gegenüber Erwartung", "Abwasser", "Richtung", "Hinweise"];
   const zeilen = kreisZeilen().map(({ i, kr, o, s, z }) => {
     const r = richtung(QK, i, w), h = L.h[i][w] || 0;
@@ -561,7 +561,7 @@ function zeichnen() {
   const abwV = im.map(i => L.a[i][w]).filter(a => a > 0);
   const flaeche = g < 0
     ? `<div class="kachel"><div class="titel">Deutschland</div><div class="wert">${zahl(D.bund[e][w])} <span class="klein">je 100.000</span></div><div class="klein">gemeldet in dieser Woche, Vorwoche ${zahl(D.bund[e][w - 1])}</div></div>`
-    : `<div class="kachel"><div class="titel">${gname}</div><div class="wert">${zahl(D.land.inz[e][g][w])} <span class="klein">je 100.000</span></div><div class="klein">Land: ${badge(LL.o[g][w])}, Vorwoche ${zahl(D.land.inz[e][g][w - 1])}</div></div>`;
+    : `<div class="kachel"><div class="titel">${gname}</div><div class="wert">${zahl(D.land.inz[e][g][w])} <span class="klein">je 100.000</span></div><div class="klein">Bundesland: ${badge(LL.o[g][w])}, Vorwoche ${zahl(D.land.inz[e][g][w - 1])}</div></div>`;
   $("kacheln").innerHTML = `
     <div class="kachel"><div class="titel">Auffällig oder stark auffällig</div><div class="wert">${n(2) + n(3)} <span class="klein">von ${bewertet} Kreisen</span></div><div class="klein">davon ${n(3)} stark auffällig</div></div>
     <div class="kachel"><div class="titel">Erhöht</div><div class="wert">${n(1)} <span class="klein">von ${bewertet} Kreisen</span></div><div class="klein">unauffällig: ${n(0)}</div></div>
@@ -573,7 +573,7 @@ function zeichnen() {
 
   // Länder
   const QL = quelle("l");
-  $("laender").innerHTML = `<thead><tr><th>Land</th><th>Lagestufe</th><th>Last</th><th class="zahl">Gemeldet</th><th class="zahl">Erwartet</th><th>gegenüber Erwartung</th><th>Abwasser</th><th>Richtung</th><th class="zahl">Kreise ab „auffällig“</th></tr></thead><tbody>` +
+  $("laender").innerHTML = `<thead><tr><th>Bundesland</th><th>Lagestufe</th><th>Last</th><th class="zahl">Gemeldet</th><th class="zahl">Erwartet</th><th>gegenüber Erwartung</th><th>Abwasser</th><th>Richtung</th><th class="zahl">Kreise ab „auffällig“</th></tr></thead><tbody>` +
     D.land.einheiten.map((ld, i) => { const kr = D.kreise.map((x, j) => x.land === i ? L.o[j][w] : null).filter(x => x >= 2).length;
       return `<tr data-l="${i}" class="${i === g ? "gewaehlt" : ""}"><td>${ld.name}</td><td>${badge(LL.o[i][w])}</td><td>${LL.l[i][w] == null ? "" : LAST[LL.l[i][w]]}</td>
       <td class="zahl">${zahl(LL.g[i][w])}</td><td class="zahl">${zahl(LL.e[i][w])}</td><td>${stufeText(LL.s[i][w])}</td>
@@ -660,11 +660,11 @@ function abweichung(Q, k) {                  // gemeldet / erwartet mit den Gren
   for (let i = von; i <= bis; i += 4) { const d = new Date(D.wochen[0] + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 7 * i);
     svg += `<text x="${x(i)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="${C.t2}">${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.${String(d.getUTCFullYear()).slice(2)}</text>`; }
   svg += `<text x="${li}" y="12" font-size="11" fill="${C.t2}">Faktor gemeldet / erwartet</text>`;
-  const lx = B - re - 350;                                     // Legende oben rechts, zwei Zeilen
-  svg += `<g font-size="11" fill="${C.text}"><rect x="${lx}" y="3" width="10" height="10" fill="#F2C14E" opacity=".6"/><text x="${lx + 14}" y="12">leicht darüber</text>` +
-         `<rect x="${lx + 145}" y="3" width="10" height="10" fill="#C00009" opacity=".35"/><text x="${lx + 159}" y="12">deutlich darüber</text>` +
+  const lx = B - re - 420;                                     // Legende oben rechts, zwei Zeilen
+  svg += `<g font-size="11" fill="${C.text}"><rect x="${lx}" y="3" width="10" height="10" fill="#F2C14E" opacity=".6"/><text x="${lx + 14}" y="12">leicht über der Erwartung</text>` +
+         `<rect x="${lx + 185}" y="3" width="10" height="10" fill="#C00009" opacity=".35"/><text x="${lx + 199}" y="12">deutlich über der Erwartung</text>` +
          `<line x1="${lx}" x2="${lx + 22}" y1="24" y2="24" stroke="${C.text}" stroke-width="1.8"/><circle cx="${lx + 11}" cy="24" r="3.2" fill="${C.flaeche}" stroke="${C.text}"/><text x="${lx + 26}" y="28">gemeldet / erwartet</text>` +
-         `<line x1="${lx + 145}" x2="${lx + 167}" y1="24" y2="24" stroke="#C00009" stroke-dasharray="1.5 2.5"/><text x="${lx + 171}" y="28">deutlich bei erhöhtem Abwasser</text></g>`;
+         `<line x1="${lx + 185}" x2="${lx + 207}" y1="24" y2="24" stroke="#C00009" stroke-dasharray="1.5 2.5"/><text x="${lx + 211}" y="28">deutlich bei erhöhtem Abwasser</text></g>`;
   $("abweichung").innerHTML = svg;
 }
 

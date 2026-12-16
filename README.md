@@ -3,9 +3,10 @@
 <img src=".github/bilder/link-vorschau.png" alt="Gemeinsames Lagebild Influenza" width="100%">
 
 **Wo in Deutschland ist Influenza gerade ungewöhnlich, und was folgt daraus?**<br>
-Jede Woche für alle 400 Kreise und 16 Länder: Last, Erwartung und Lagestufe, dazu Abwasser und Prognose.
+Jede Woche für alle 400 Kreise und 16 Bundesländer: Last, Erwartung und Lagestufe, dazu Abwasser und Prognose.
 
 [![Wöchentliche Aktualisierung](https://img.shields.io/github/actions/workflow/status/2708Tom/Lagebild-Influenza/lagebild.yml?branch=main&label=w%C3%B6chentliche%20Aktualisierung&style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/actions/workflows/lagebild.yml)
+[![Aktualisierung](https://img.shields.io/badge/Aktualisierung-montags%20und%20donnerstags-1f6feb?style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/actions/workflows/lagebild.yml)
 [![Version](https://img.shields.io/github/v/release/2708Tom/Lagebild-Influenza?label=Version&color=555&style=flat-square)](https://github.com/2708Tom/Lagebild-Influenza/releases)
 [![Daten](https://img.shields.io/badge/Daten-RKI%20SurvStat%20und%20AMELAG-1f6feb?style=flat-square)](#daten-und-technik)
 [![Lizenz](https://img.shields.io/badge/Lizenz-CC%20BY%204.0-2ea44f?style=flat-square)](#lizenz)
@@ -32,15 +33,15 @@ Die Seite läuft im Browser, ohne Anmeldung und ohne Installation. Sie wird jede
 Jede Farbe ist eine Lagestufe. Sie ergibt sich aus zwei Fragen:
 
 1. **Wie viel ist da? (Last)** Gemeldete Fälle je 100.000 Einwohner und Woche, gemittelt über die letzten drei Wochen. Die Grenzen für niedrig, mittel und hoch folgen dem europäischen Standard der Grippe-Überwachung (Moving Epidemic Method).
-2. **Ist das ungewöhnlich? (Erwartung)** Ein Modell schätzt, wie viele Fälle in diesem Kreis zu dieser Jahreszeit normal wären. Verglichen wird gemeldet / erwartet. „Deutlich darüber“ heißt ungewöhnlich, nicht Ausbruch.
+2. **Ist das ungewöhnlich? (Erwartung)** Ein Modell schätzt, wie viele Fälle in diesem Kreis zu dieser Jahreszeit normal wären. Verglichen wird gemeldet / erwartet. „Deutlich über der Erwartung“ heißt ungewöhnlich, nicht Ausbruch.
 
-| Last | wie erwartet | leicht darüber | deutlich darüber |
+| Last | wie erwartet | leicht über der Erwartung | deutlich über der Erwartung |
 |:--|:-:|:-:|:-:|
 | **hoch** | ![auffällig](https://img.shields.io/badge/-auff%C3%A4llig-E8862E?style=flat-square) | ![auffällig](https://img.shields.io/badge/-auff%C3%A4llig-E8862E?style=flat-square) | ![stark auffällig](https://img.shields.io/badge/-stark%20auff%C3%A4llig-C00009?style=flat-square) |
 | **mittel** | ![erhöht](https://img.shields.io/badge/-erh%C3%B6ht-F2C14E?style=flat-square) | ![erhöht](https://img.shields.io/badge/-erh%C3%B6ht-F2C14E?style=flat-square) | ![auffällig](https://img.shields.io/badge/-auff%C3%A4llig-E8862E?style=flat-square) |
 | **niedrig** | ![unauffällig](https://img.shields.io/badge/-unauff%C3%A4llig-DCE5DE?style=flat-square) | ![unauffällig](https://img.shields.io/badge/-unauff%C3%A4llig-DCE5DE?style=flat-square) | ![erhöht](https://img.shields.io/badge/-erh%C3%B6ht-F2C14E?style=flat-square) |
 
-**Abwasser.** Influenza im Abwasser ist eine zweite Quelle, die nicht davon abhängt, wie viel getestet wird. Ist es erhöht, gilt ein Kreis früher als deutlich darüber.
+**Abwasser.** Influenza im Abwasser ist eine zweite Quelle, die nicht davon abhängt, wie viel getestet wird. Ist es erhöht, gilt ein Kreis früher als deutlich über der Erwartung.
 
 **Prognose.** Die Grafik zeigt den Verlauf und die Vorhersage für 1 bis 7 Wochen. In der grauen Fläche lag der gemeldete Wert im Test an früheren Saisons in 8 von 10 Fällen. Ein Pfeil (↗ ↘) zeigt einen deutlichen Anstieg oder Rückgang in drei Wochen an.
 
@@ -67,7 +68,7 @@ Jede Farbe ist eine Lagestufe. Sie ergibt sich aus zwei Fragen:
 
 **Auf jedem Gerät.** Die Seite passt sich an Handy, Tablet und Rechner an und folgt dem hellen oder dunklen Design des Geräts; ◐ oben rechts schaltet um.
 
-**Bedienung.** Oben Gebiet (Deutschland oder ein Land) und Woche wählen, im Zeitstrahl zurückblättern, einen Kreis in Karte oder Tabelle anklicken.
+**Bedienung.** Oben Gebiet (Deutschland oder ein Bundesland) und Woche wählen, im Zeitstrahl zurückblättern, einen Kreis in Karte oder Tabelle anklicken.
 
 **Exportieren.** „CSV ↓“ speichert die Kreistabelle, das Drucksymbol erzeugt eine Druckansicht, auch als PDF.
 
